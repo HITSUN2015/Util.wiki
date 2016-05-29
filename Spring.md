@@ -2,6 +2,11 @@
 
 * 概念：(Aspect Oriented Programming)，也就是面向方面编程的技术
 * 应用场景：
+** 持久化管理（Persistent）
+** 事务管理（Transaction Management）
+** 安全管理（Security）
+** 日志管理（Logging）
+** 调试管理（Debugging）
 
 ##Request调用流程
 -
