@@ -1,7 +1,7 @@
 <script src="mermaid.min.js"></script>
 <script>mermaid.initialize({startOnLoad:true});</script>
 
-<script>
+<script>alert(1);
 </script>
 
 # AOP
