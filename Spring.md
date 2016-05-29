@@ -1,5 +1,5 @@
-#AOP
-##基础信息
+# AOP
+## 基础信息
 * 概念：(Aspect Oriented Programming)，也就是面向方面编程的技术
 * 应用场景：
 * * 持久化管理（Persistent）
