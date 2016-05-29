@@ -18,17 +18,9 @@ Filter=>Interceptor=>AOP
 
 1.
 
-    <div class="mermaid">
-        graph LR
-            A-->B
-            B-->C
-            C-->A
-            D-->C
-    </div>
-|fsdf|sdaf|
-|----|----|
-|fdsa|dsff|
-
+<div class="mermaid">
+    CHART DEFINITION GOES HERE
+</div>
 
 |调用顺序|范围|名称|配置文件|demo|
 |---|---|---|---|---|
