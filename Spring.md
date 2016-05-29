@@ -1,3 +1,6 @@
+<script src="mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true});</script>
+
 # AOP
 
 ## 基础信息
