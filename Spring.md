@@ -18,6 +18,13 @@ Filter=>Interceptor=>AOP
 
 1.
 
+    <div class="mermaid">
+        graph LR
+            A-->B
+            B-->C
+            C-->A
+            D-->C
+    </div>
 |fsdf|sdaf|
 |----|----|
 |fdsa|dsff|
