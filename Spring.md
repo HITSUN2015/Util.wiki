@@ -19,11 +19,9 @@ Filter=>Interceptor=>AOP
 1.
 
 %% Example diagram
-graph LR
-    A[Square Rect] -- Link text --> B((Circle))
-    A --> C(Round Rect)
-    B --> D{Rhombus}
-    C --> D
+&lt;div class=&quot;mermaid&quot;&gt;
+    CHART DEFINITION GOES HERE
+&lt;/div&gt;
 
 |调用顺序|范围|名称|配置文件|demo|
 |---|---|---|---|---|
