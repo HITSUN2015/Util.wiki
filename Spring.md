@@ -1,7 +1,7 @@
 <script src="mermaid.min.js"></script>
 <script>mermaid.initialize({startOnLoad:true});</script>
 
-<script>mermaid.init({noteMargin: 10}, ".someOtherClass");
+<script>console.log($("#test").val());
 </script>
 
 # AOP
@@ -22,7 +22,7 @@ Filter=>Interceptor=>AOP
 1.
 
 %% Example diagram
-<div class="mermaid">    CHART DEFINITION GOES HERE
+<div class="mermaid" id= "test">    CHART DEFINITION GOES HERE
 </div>
 
 |调用顺序|范围|名称|配置文件|demo|
