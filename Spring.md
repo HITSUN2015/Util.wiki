@@ -19,9 +19,8 @@ Filter=>Interceptor=>AOP
 1.
 
 %% Example diagram
-&lt;div class=&quot;mermaid&quot;&gt;
-    CHART DEFINITION GOES HERE
-&lt;/div&gt;
+<div class=mermaid>    CHART DEFINITION GOES HERE
+</div>
 
 |调用顺序|范围|名称|配置文件|demo|
 |---|---|---|---|---|
