@@ -21,6 +21,18 @@ Filter=>Interceptor=>AOP
 |3|spring|Aop|spring-web.xml|[sring-web.xml]()
 
 
+
+{| class="wikitable"
+|-
+! 标题文字 !! 标题文字 !! 标题文字
+|-
+| 示例 || 示例 || 示例
+|-
+| 示例 || 示例 || 示例
+|-
+| 示例 || 示例 || 示例
+
+|}
 ##Log日志功能实践
 |需求|解决办法|缺陷
 |-|
