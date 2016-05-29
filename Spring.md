@@ -1,9 +1,3 @@
-
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
 # AOP
 
 ## 基础信息
@@ -19,12 +13,6 @@
 
 Filter=>Interceptor=>AOP
 
-
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
 
 |调用顺序|范围|名称|配置文件|demo|
 |---|---|---|---|---|
