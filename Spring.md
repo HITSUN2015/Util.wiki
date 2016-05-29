@@ -1,5 +1,4 @@
-#AOP
-(Aspect Oriented Programming)，也就是面向方面编程的技术
+#AOP(Aspect Oriented Programming)，也就是面向方面编程的技术
 
 ##Request调用流程
 -
