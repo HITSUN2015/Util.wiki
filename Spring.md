@@ -1,9 +1,3 @@
-<script src="mermaid.min.js"></script>
-<script>mermaid.initialize({startOnLoad:true});</script>
-
-<script>console.log($("#test").val());
-</script>
-
 # AOP
 
 ## 基础信息
@@ -20,11 +14,6 @@
 Filter=>Interceptor=>AOP
 
 1.
-
-%% Example diagram
-<div class="mermaid" id= "test">    CHART DEFINITION GOES HERE
-</div>
-
 |调用顺序|范围|名称|配置文件|demo|
 |---|---|---|---|---|
 |1|serverlet|Filter|web.xml|[web]()
