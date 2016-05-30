@@ -1,1 +1,1 @@
-# WELCOME TO SUN BLOB![~](local://EVA5.jpeg)
+# WELCOME TO SUN BLOB![](local://EVA5.jpeg)
