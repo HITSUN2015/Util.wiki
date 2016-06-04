@@ -106,6 +106,8 @@ spring-shiro.xml
         </property>
     </bean>
 </beans>
+ 试验：这里的bean 要想通过property属性注入，需要提供set方法
 
+这里 在自己尝试使用时，web.xml 报错，我就以为是没找到我在新建的spring-test.xml定义的bean，但是这种xml配置，只有在启动时才会跳转寻找（TOdo prove），所以这个红线是 web.xml文件内部的错误！！！
 
 import javax.servlet.http.HttpSession;
