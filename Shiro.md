@@ -110,4 +110,11 @@ spring-shiro.xml
 
 这里 在自己尝试使用时，web.xml 报错，我就以为是没找到我在新建的spring-test.xml定义的bean，但是这种xml配置，只有在启动时才会跳转寻找（TOdo prove），所以这个红线是 web.xml文件内部的错误！！！
 
+关于如何加载其他的spring-*.xml配置文件
+web.xml中
+    <context-param>
+        <param-name>contextConfigLocation</param-name>
+        <param-value>/WEB-INF/spring-*.xml</param-value>
+    </context-param>
+tip：在全局搜索spring-shiro.xml文件没找到：很可能是这种：spring-*的格式，以后搜索时要注意
 import javax.servlet.http.HttpSession;
