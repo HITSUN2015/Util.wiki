@@ -7,10 +7,6 @@ Web API + RIA（富互联网应用）：Web API专注于提供业务服务，RIA
 
 Methods can also have the property of "idempotence" in that (aside from error or expiration issues) the side-effects of N > 0 identical requests is the same as for a single request.
 
-* my word:
-
-多次调用，不会对资源起额外的副作用
-
 ## 作用
 和分布式事务相比，幂等设计的优势在于它的轻量级，容易适应异构环境，以及性能和可用性方面。在某些性能要求比较高的应用，幂等设计往往是唯一的选择
 
