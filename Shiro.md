@@ -118,3 +118,20 @@ web.xml中
     </context-param>
 tip：在全局搜索spring-shiro.xml文件没找到：很可能是这种：spring-*的格式，以后搜索时要注意
 import javax.servlet.http.HttpSession;
+
+---
+
+# 草稿
+
+|类|父类|功能|
+|---|---|---|
+|CustomFormAuthenticationFilter
+|CustomLogoutFilter
+|FileHandleExportVO
+|LoginFormController
+|NonFormAuthenticationFilter
+|TokenWithSMSCode
+|UserRealm
+
+
+
