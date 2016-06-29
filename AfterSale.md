@@ -6,4 +6,4 @@
 |||||list|
 |||||addToBlackList|
 |||||queryList|
-|新增售后单|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|
+|新增售后单|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|queryOrderByQuickFilter
