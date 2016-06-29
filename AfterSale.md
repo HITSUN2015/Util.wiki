@@ -9,7 +9,7 @@
 |新增售后单|查询左侧列表|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|queryOrderByQuickFilter|v_sale_order
 |新增售后单|点击左侧列表一项|AfterSaleDetailController|TemplateController|AfterSaleDetailService|queryWithSku
 ||||||staticticsCustomer|根据buyer_nick查询，after_sale_type(2,3),receive_send_type(1)都啥意思
-|选了左面+点号||SaleOrderDetailController|TemplateController|templateService|query
+|选了左面+点号|生成SKU列表|SaleOrderDetailController|TemplateController|templateService|query
 
 
 Egenie常用工具
