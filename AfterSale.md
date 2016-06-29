@@ -7,7 +7,7 @@
 ||||||addToBlackList|
 ||||||queryList|
 |新增售后单|查询左侧列表|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|queryOrderByQuickFilter|v_sale_order
-|新增售后单|点击左侧列表一项|AfterSaleDetailController|TemplateController|AfterSaleDetailService|
+|新增售后单|点击左侧列表一项|AfterSaleDetailController|TemplateController|AfterSaleDetailService|queryWithSku
 
 Egenie常用工具
 Map<String, Object> params = WebHelper.parseParam(body)
