@@ -9,8 +9,8 @@
 |新增售后单|查询左侧列表|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|queryOrderByQuickFilter|v_sale_order
 |新增售后单|点击左侧列表一项|AfterSaleDetailController|TemplateController|AfterSaleDetailService|queryWithSku
 ||||||staticticsCustomer|根据buyer_nick查询，after_sale_type(2,3),receive_send_type(1)都啥意思
-|选了左面+点号|生成SKU列表|SaleOrderDetailController|TemplateController|templateService|query|decode=>true v_sale_order_detail
-|新增售后单|点击保存|AfterSaleController|TemplateFilterSetController|afterSaleService|insert|前台传入子对象，后台封装
+|新增后单|选了左面+点号生成SKU列表|SaleOrderDetailController|TemplateController|templateService|query|decode=>true v_sale_order_detail
+|新增后单|点击保存|AfterSaleController|TemplateFilterSetController|afterSaleService|insert|前台传入子对象，后台封装
 
 
 
