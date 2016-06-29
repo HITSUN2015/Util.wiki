@@ -14,7 +14,7 @@
 |售后单处理|查询|||queryList|
 |付款单|查询|PayBillController|TemplateFilterSetController|payBillService|QueryList
 ||其他功能未实现
-|收款单|进入页面有前台bug|ReceiveBillController|TemplateFilterSetController|receiveBillService|queryList
+|收款单|进入页面有前台bug|ReceiveBillController|TemplateFilterSetController|receiveBillService|queryList|搜索有bug
 
 
 
