@@ -9,7 +9,9 @@
 |新增售后单|查询左侧列表|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|queryOrderByQuickFilter|v_sale_order
 |新增售后单|点击左侧列表一项|AfterSaleDetailController|TemplateController|AfterSaleDetailService|queryWithSku
 ||||||staticticsCustomer|根据buyer_nick查询，after_sale_type(2,3),receive_send_type(1)都啥意思
-|选了左面+点号|生成SKU列表|SaleOrderDetailController|TemplateController|templateService|query
+|选了左面+点号|生成SKU列表|SaleOrderDetailController|TemplateController|templateService|query|decode=>true v_sale_order_detail
+|
+
 
 
 Egenie常用工具
@@ -27,3 +29,5 @@ SecurityUtil.blur
 String.format() %[argument_index$][flags][width][.precision]conversion
 CommonVoHelper.retransform()List<CommonVo>转为List<Map>
 BigDecimal.intValue()
+this.getService().getBaseService()
+                    .findByIds(fetchUserId(), null, false, Identities.of(BaseTableConstants.BASE_SKU, skuMap.keySet()), fetchTenantId());
