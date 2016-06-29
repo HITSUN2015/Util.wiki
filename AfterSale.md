@@ -11,6 +11,11 @@
 ||||||staticticsCustomer|根据buyer_nick查询，after_sale_type(2,3),receive_send_type(1)都啥意思
 |新增后单|选了左面+点号生成SKU列表|SaleOrderDetailController|TemplateController|templateService|query|decode=>true v_sale_order_detail
 |新增后单|点击保存|AfterSaleController|TemplateFilterSetController|afterSaleService|insert|前台传入子对象，后台封装
+|售后单处理|查询|||queryList|
+|付款单|查询|PayBillController|TemplateFilterSetController|payBillService|QueryList
+||其他功能未实现
+|收款单|进入页面有前台bug|ReceiveBillController|TemplateFilterSetController|receiveBillService|queryList
+
 
 
 
