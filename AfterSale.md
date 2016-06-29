@@ -1,12 +1,13 @@
 不好再123上直接写 在这里梳理下
 
-|页面|类|父类|持有Service|主要方法|细节|
-|---|---|---|---|---|---|
-||AfterSaleController|TemplateFilterSetController|AfterSaleService|insert|
-|||||list|
-|||||addToBlackList|
-|||||queryList|
-|新增售后单|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|queryOrderByQuickFilter|v_sale_order
+|页面|功能|类|父类|持有Service|主要方法|细节|
+|---|---|---|---|---|---|---|
+|||AfterSaleController|TemplateFilterSetController|AfterSaleService|insert|
+||||||list|
+||||||addToBlackList|
+||||||queryList|
+|新增售后单|查询左侧列表|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|queryOrderByQuickFilter|v_sale_order
+|新增售后单|点击左侧列表一项|AfterSaleDetailController|TemplateController|AfterSaleDetailService|
 
 Egenie常用工具
 Map<String, Object> params = WebHelper.parseParam(body)
