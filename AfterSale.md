@@ -36,3 +36,9 @@ CommonVoHelper.retransform()List<CommonVo>转为List<Map>
 BigDecimal.intValue()
 this.getService().getBaseService()
                     .findByIds(fetchUserId(), null, false, Identities.of(BaseTableConstants.BASE_SKU, skuMap.keySet()), fetchTenantId());
+
+trs[i].style.display = "none"; //这里获取的trs[i]是DOM对象而不是jQuery对象，因此不能直接使用hide()方法
+jQuery("#" + frameId).contents().find(listGrid)
+n.fn.init {context: document, selector: "#505"}
+ $.getScript(url_base_js, function (data, textStatus, jqXHR) {
+if (confirm('确定将该订单中的客户加入黑名单吗？'))
