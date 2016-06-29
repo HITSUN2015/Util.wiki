@@ -1,20 +1,21 @@
 不好再123上直接写 在这里梳理下
 
-|页面|功能|类|父类|持有Service|主要方法|细节|
-|---|---|---|---|---|---|---|
-|||AfterSaleController|TemplateFilterSetController|AfterSaleService|insert|
-||||||list|
-||||||addToBlackList|
-||||||queryList|
-|新增售后单|查询左侧列表|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|queryOrderByQuickFilter|v_sale_order
-|新增售后单|点击左侧列表一项|AfterSaleDetailController|TemplateController|AfterSaleDetailService|queryWithSku
-||||||staticticsCustomer|根据buyer_nick查询，after_sale_type(2,3),receive_send_type(1)都啥意思
-|新增后单|选了左面+点号生成SKU列表|SaleOrderDetailController|TemplateController|templateService|query|decode=>true v_sale_order_detail
-|新增后单|点击保存|AfterSaleController|TemplateFilterSetController|afterSaleService|insert|前台传入子对象，后台封装
-|售后单处理|查询|||queryList|
-|付款单|查询|PayBillController|TemplateFilterSetController|payBillService|QueryList
+|页面|jsp|功能|类|父类|持有Service|主要方法|细节|
+|---|---|---|---|---|---|---|---|
+||||AfterSaleController|TemplateFilterSetController|AfterSaleService|insert|
+|||||||list|
+|||||||addToBlackList|
+|||||||queryList|
+|新增售后单|addaftersale|查询左侧列表|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|queryOrderByQuickFilter|v_sale_order
+|新增售后单||点击左侧列表一项|AfterSaleDetailController|TemplateController|AfterSaleDetailService|queryWithSku
+|||||||staticticsCustomer|根据buyer_nick查询，after_sale_type(2,3),receive_send_type(1)都啥意思
+|新增后单||选了左面+点号生成SKU列表|SaleOrderDetailController|TemplateController|templateService|query|decode=>true v_sale_order_detail
+|新增后单||点击保存|AfterSaleController|TemplateFilterSetController|afterSaleService|insert|前台传入子对象，后台封装
+|售后单处理|aftersale|查询|||queryList|
+|付款单|paybill|查询|PayBillController|TemplateFilterSetController|payBillService|QueryList
 ||其他功能未实现
-|收款单|进入页面有前台bug|ReceiveBillController|TemplateFilterSetController|receiveBillService|queryList|搜索有bug
+|收款单|receivebill|进入页面有前台bug|ReceiveBillController|TemplateFilterSetController|receiveBillService|queryList|搜索有bug
+
 
 
 
