@@ -6,4 +6,19 @@
 |||||list|
 |||||addToBlackList|
 |||||queryList|
-|新增售后单|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|queryOrderByQuickFilter
+|新增售后单|OrderSearchController|TemplateFilterSetController|OrderService，TemplatePlainService|queryOrderByQuickFilter|v_sale_order
+
+Egenie常用工具
+Map<String, Object> params = WebHelper.parseParam(body)
+StringUtils.isBlank()
+WebHelper.parseJsonBody(json,需要decode，null值就忽略该字段《null就忽略该key》)实现：map = new com.fasterxml.jackson.databind.ObjectMapper().readValue(body, Map.class);
+FilterSetHelper.query4Page(service,tenantId,userId,params<查询条件>，COLUMNS《v as》，voObject，this)
+(value instanceof Timestamp) {
+                    entry.setValue(DateHelper.getTimePrecSec((Timestamp) value))
+
+CommonVoHelper.transform(getEntityName(), List<Map<String, Object>>)//将List<Map>转为List<CommonVo>
+CommonVo[] orderArr = new CommonVo[orderVos.size()];
+Translator.translate(CommonVo[])
+SecurityUtil.blur
+String.format() %[argument_index$][flags][width][.precision]conversion
+CommonVoHelper.retransform()List<CommonVo>转为List<Map>
