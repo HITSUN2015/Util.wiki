@@ -105,9 +105,9 @@ if (confirm('确定将该订单中的客户加入黑名单吗？'))
 
 |cs_detail_finnance|淘宝意义|after_sale_detail_finance|
 |---|---|---|---|---|
-|cs_refund_detail_finance_id|退款先行垫付默认的未申请状态 0;退款先行垫付申请中 1;退款先行垫付，垫付完成 2;退款先行垫付，卖家拒绝收货 3;退款先行垫付，垫付关闭 4;退款先行垫付，垫付分账成功 5;
+|cs_refund_detail_finance_id|
 |cs_refund_detail_id|
-|advance_status|
+|advance_status|退款先行垫付默认的未申请状态 0;退款先行垫付申请中 1;退款先行垫付，垫付完成 2;退款先行垫付，卖家拒绝收货 3;退款先行垫付，垫付关闭 4;退款先行垫付，垫付分账成功 5;
 |split_taobao_fee|分账给淘宝的钱
 |split_seller_fee|分账给卖家的钱
 |alipay_no|支付宝交易号
