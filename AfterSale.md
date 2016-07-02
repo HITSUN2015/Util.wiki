@@ -59,8 +59,8 @@ if (confirm('确定将该订单中的客户加入黑名单吗？'))
 
 ## 退货详单表
 
-|cs_refund表字段|对应淘宝字段|意义|淘宝解释|aflter_sale_detail字段
-|---|---|---|---|
+|cs_refund表字段|对应淘宝字段|意义|淘宝解释|aflter_sale_detail字段|
+|---|---|---|---|---|
 |cs_refund_detail_id|
 |platform_type|
 |platform_order_detail_code|oid|子订单号|如果是单笔交易oid会等于tid
