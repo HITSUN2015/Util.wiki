@@ -187,3 +187,9 @@ if (confirm('确定将该订单中的客户加入黑名单吗？'))
 |last_update_time|
 |is_usable|
 |tenant_id|
+
+## dts_field_adapter改变
+
+|json_field|core_table|egenie_table|egenie_columns|
+|---|---|---|---|
+|refund_get_response.refund.shipping_type|null|cs_refund_detail|shipping_type|
