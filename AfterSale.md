@@ -118,6 +118,25 @@ if (confirm('确定将该订单中的客户加入黑名单吗？'))
 
 实在不敢擅自对应
 
+|after_sale|意义|
+|---|---|---|
+|after_sale_id|
+|after_sale_no|
+|sale_order_id|
+|sale_order_no|
+|seller_to_pay|
+|buyer_to_pay|
+|old_courier_id|原快递公司
+|old_courier_order_no|原快递单号
+|arrival_state|
+|check_state|
+|buyer_id|
+|buyer_nick|
+|is_enabled|
+|new_sale_order_id|新的订单的id
+|platform_order_code|外部平台单号
+|old_receiver_mobile|原收货人手机
+
 |after_sale_detail字段|
 |---|
 |after_sale_detail_id|
