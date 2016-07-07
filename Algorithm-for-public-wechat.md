@@ -18,3 +18,18 @@
 ## 原理介绍
  [link](http://blog.csdn.net/cywosp/article/details/23397179)
 
+# 塔防游戏中的路径寻找
+
+[link](https://mp.weixin.qq.com/s?__biz=MzI1MTIzMzI2MA==&mid=2650560044&idx=1&sn=25d06523cd180251a63359bdabbd4ba7&scene=0&uin=MTI4MjAyMzczOQ%3D%3D&key=77421cf58af4a6530c312d7fcd348324608a9f72176af080019fb0f0f26695da80185989ada905e2ed689020f4615d6c&devicetype=iMac+MacBookPro11%2C5+OSX+OSX+10.11.4+build(15E65)&version=11020201&lang=zh_CN&pass_ticket=IHSCiRLkdNPRGsVAd18zHqsrtwcCxPEM82iambIP2JgDPLUtQC9UI9ouH3agcMDY)
+
+## 图搜索算法
+
+|源对目标|算法|
+|---|---|
+|一对一|贪心搜索算法
+|||A*算法 – 在游戏当中常用
+|一对多或多对一|广度优先算法-无加权边
+||Dijkstra算法-有加权边
+||Bellman-Ford算法-支持负权重
+|多对多|Floyd-Warshall算法
+||Johnson’s算法
