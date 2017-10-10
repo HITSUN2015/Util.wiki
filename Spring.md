@@ -29,3 +29,11 @@
 	http://blog.csdn.net/u014586894/article/details/51636614
 	http://blog.csdn.net/cq1982/article/details/46326803
 	http://blog.csdn.net/mr__fang/article/details/54846502
+
+# SPRING CGLIB
+	功能和 asm差不都 spring完全依赖了该包
+
+# SPRING OBJENESIS
+	实例化对象 不需要 构造函数，我没有找到 spring中用到该方法的地方
+
+
