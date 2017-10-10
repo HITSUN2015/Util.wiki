@@ -22,3 +22,10 @@
 ## 疑问
 	1 抽象类Visitor的public方法全部被覆写，不知道为什么还要有Visitor类，为了保留原asm的扩展性？
 	2 ByteVector 如何优化了 DataOutputStream 
+## 参考资料
+	http://asm.ow2.org/
+	http://www.cnblogs.com/liuling/archive/2013/05/25/asm.html
+	http://joinhack.iteye.com/blog/796552
+	http://blog.csdn.net/u014586894/article/details/51636614
+	http://blog.csdn.net/cq1982/article/details/46326803
+	http://blog.csdn.net/mr__fang/article/details/54846502
