@@ -9,6 +9,7 @@ Spring 的创始人 Rod Johnson，大概意在，简化ERP的开发
 一个类有啥？随意找个类过滤瞅呗，从上往下：包名（提供了 类文件位置）、依赖的类名、类名、接口、父类、属性、方法，
 AbstractBeanFactory
 说实话 刚看代码时，我以为我思路完全跑偏了。。。
+（实际上也确实跑偏了，我们要想得到一个对象，仅需要得到class文件，而不是由class的各个属性，来组装成一个对象，各个属性，是用来修改生成具体对象的具体值的，所以BeanDefination，需要能提供具体的class即可。）
 我们要想帮用户生成对象，是的，我们得有class，所以这个类，得提供class，this.beanClass是用来持有class的，过程是通过类名，resolve，这个词，查字典说解决，解决你妹啊。现在给改成 解析，是通过类名，解析成class文件，要是我就全说成映射，是类名到类的映射。
 public Class<?> resolveBeanClass(@Nullable ClassLoader classLoader)
 
