@@ -27,3 +27,62 @@ public Class<?> resolveBeanClass(@Nullable ClassLoader classLoader)
     public Object getBean(String name, Object... args)
     public <T> T getBean(String name, @Nullable Class<T> requiredType, @Nullable Object... args)
 
+
+最简单的 spring实现：
+package bean;
+
+import java.util.*;
+
+/**
+ * Created by Sunny on 17/10/25.
+ * <p>
+ * 这个类 负责 将 class 文件转换成 类对象
+ */
+public class BeanFactory {
+
+    public BeanFactory() {
+    }
+
+    private Map<String, Object> beanObjectMap = new HashMap<>();//单例
+    private Set<String> classPathList = new HashSet<>();
+
+    public Object getBean(String name) throws Exception {
+        Object result = null;
+        if (beanObjectMap.containsKey(name)) {
+            result = beanObjectMap.get(name);
+        } else if (classPathList.contains(name)) {
+            Class aClass = transformName2Class(name);
+            result = transformClass2Object(aClass);
+        } else {
+            throw new Exception("该类不在需要维护的class范围内: " + name);
+        }
+        return result;
+    }
+
+    private Class transformName2Class(String name) {
+        Class result = null;
+        try {
+            result = Class.forName(name);
+        } catch (ClassNotFoundException e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    private Object transformClass2Object(Class clz) {
+        Object result = null;
+        try {
+            result =clz.newInstance();
+        } catch (InstantiationException e) {
+            e.printStackTrace();
+        } catch (IllegalAccessException e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
+
+    public void setClassPathList(Set<String> classPathList) {
+        this.classPathList = classPathList;
+    }
+}
+
