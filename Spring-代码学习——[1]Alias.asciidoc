@@ -1,0 +1,130 @@
+interface :
+
+	public interface AliasRegistry {
+
+    	void registerAlias(String name, String alias);
+
+    	void removeAlias(String alias);
+
+	    boolean isAlias(String name);
+
+    	String[] getAliases(String name);
+
+	}
+	
+implement:
+
+	private final Map<String, String> aliasMap = new ConcurrentHashMap<>(16);
+	
+	public boolean hasAlias(String name, String alias) {
+			for (Map.Entry<String, String> entry : this.aliasMap.entrySet()) {
+				String registeredName = entry.getValue();
+				if (registeredName.equals(name)) { 
+					String registeredAlias = entry.getKey();
+					return (registeredAlias.equals(alias) || hasAlias(registeredAlias, alias));
+				}
+			}
+			return false;
+	}
+	//这个方法， 不懂为什么这么实现
+	//这里后来和朋友讨论了下，在1对多的模式下，上面的代码划算
+	//在多对一（例如map） 还是 while（map.containKey）这么找快
+
+	@Override
+	public String[] getAliases(String name) {
+		List<String> result = new ArrayList<>();
+		synchronized (this.aliasMap) {
+			retrieveAliases(name, result);
+		}
+		return StringUtils.toStringArray(result);
+	}
+	//这个方法 synchronized (this.aliasMap)  map是 concurrent的，但是下面会循环遍历他，而且里面会有递归，不想 其还可以动态改变，所以，加锁。所以我们以后用 concurrent 集合时，要先想，我们是否只是获取其当前状态的信息，尤其在遍历的场景下。
+	
+	protected void checkForAliasCircle(String name, String alias) {
+		if (hasAlias(alias, name)) {
+			throw new IllegalStateException("Cannot register alias '" + alias +
+					"' for name '" + name + "': Circular reference - '" +
+					name + "' is a direct or indirect alias for '" + alias + "' already");
+		}
+	}
+	//这个方法 抛出了IllegalStateException -> RuntimeException 这里
+	
+	public void resolveAliases(StringValueResolver valueResolver) {
+		Assert.notNull(valueResolver, "StringValueResolver must not be null");
+		synchronized (this.aliasMap) {
+			Map<String, String> aliasCopy = new HashMap<>(this.aliasMap);
+			for (String alias : aliasCopy.keySet()) {
+				String registeredName = aliasCopy.get(alias);
+				String resolvedAlias = valueResolver.resolveStringValue(alias);
+				String resolvedName = valueResolver.resolveStringValue(registeredName);
+				if (resolvedAlias == null || resolvedName == null || resolvedAlias.equals(resolvedName)) {
+					this.aliasMap.remove(alias);
+				}
+				else if (!resolvedAlias.equals(alias)) {
+					String existingName = this.aliasMap.get(resolvedAlias);
+					if (existingName != null) {
+						if (existingName.equals(resolvedName)) {
+							// Pointing to existing alias - just remove placeholder
+							this.aliasMap.remove(alias);
+							break;
+						}
+						throw new IllegalStateException(
+								"Cannot register resolved alias '" + resolvedAlias + "' (original: '" + alias +
+								"') for name '" + resolvedName + "': It is already registered for name '" +
+								registeredName + "'.");
+					}
+					checkForAliasCircle(resolvedName, resolvedAlias);
+					this.aliasMap.remove(alias);
+					this.aliasMap.put(resolvedAlias, resolvedName);
+				}
+				else if (!registeredName.equals(resolvedName)) {
+					this.aliasMap.put(alias, resolvedName);
+				}
+			}
+		}
+	}
+	//这个方法 主要说 一行代码 checkForAliasCircle(resolvedName, resolvedAlias);
+	//把小功能封装成一个方法，尤其在，我们想在旧代码上补充功能的时候，一定给提出一个方法，最好别加注释，注释多了，蛋也疼
+	
+	//这种link的  就必须有 cricleCheck 而且检查方法 即是将 link 反过来即可， 要求 has link 方法 刨根问底
+	
+	public void resolveAliases(StringValueResolver valueResolver) {
+		Assert.notNull(valueResolver, "StringValueResolver must not be null");
+		synchronized (this.aliasMap) {
+			Map<String, String> aliasCopy = new HashMap<>(this.aliasMap);
+			for (String alias : aliasCopy.keySet()) {
+				String registeredName = aliasCopy.get(alias);
+				String resolvedAlias = valueResolver.resolveStringValue(alias);
+				String resolvedName = valueResolver.resolveStringValue(registeredName);
+				if (resolvedAlias == null || resolvedName == null || resolvedAlias.equals(resolvedName)) {
+					this.aliasMap.remove(alias);
+				}
+				else if (!resolvedAlias.equals(alias)) {
+					String existingName = this.aliasMap.get(resolvedAlias);
+					if (existingName != null) {
+						if (existingName.equals(resolvedName)) {
+							// Pointing to existing alias - just remove placeholder
+							this.aliasMap.remove(alias);
+							break;
+						}
+						throw new IllegalStateException(
+								"Cannot register resolved alias '" + resolvedAlias + "' (original: '" + alias +
+								"') for name '" + resolvedName + "': It is already registered for name '" +
+								registeredName + "'.");
+					}
+					checkForAliasCircle(resolvedName, resolvedAlias);
+					this.aliasMap.remove(alias);
+					this.aliasMap.put(resolvedAlias, resolvedName);
+				}
+				else if (!registeredName.equals(resolvedName)) {
+					this.aliasMap.put(alias, resolvedName);
+				}
+			}
+		}
+	}
+	//这个方法 主要关注：
+			1）synchronized (this.aliasMap) {
+			2）Map<String, String> aliasCopy = new HashMap<>(this.aliasMap);
+			3）for (String alias : aliasCopy.keySet()) {
+			他想修改原集合，所以，先做了个copy，然后遍历copy，再去修改原集合，同时将 原集合 锁住
+	//这段代码的业务场景 不太清楚。。。
