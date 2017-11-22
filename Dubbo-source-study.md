@@ -1,6 +1,6 @@
 # 大体
-dubbo                     Spring
-starter--->containner--    ->ClassPathXmlApplicationContext--->beanFactory--->beans
+    dubbo                     Spring
+    starter--->containner--    ->ClassPathXmlApplicationContext--->beanFactory--->beans
 #Question:
 <h3>如何让bean 成为 远程调用</h3>
 
